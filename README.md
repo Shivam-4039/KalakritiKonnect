@@ -1,12 +1,12 @@
-# 🎨 KalakritiKonnect — AI-Driven Market Linkage & Smart Cataloging for Artisans
+# KalakritiKonnect — AI-Driven Market Linkage & Smart Cataloging for Artisans
 
-> **Smart India Hackathon (SIH) Solution** | Complete Monorepo (Backend API, Flutter Frontend & Python AI Service)
+> Complete Monorepo (Backend API, Flutter Frontend & Python AI Service)
 
 An enterprise-grade AI solution designed to empower traditional Indian artisans by converting voice descriptions and craft photos into structured marketplace listings, protecting artisans with cryptographic Fair Price Shields, providing seasonal Demand Radar analytics, and authenticating heritage craft items.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 This repository is organized as a monorepo containing:
 - **Backend API (Node.js/Express)**: Express.js application powered by Google Gemini AI, MongoDB, Socket.io, Cloudinary, and Razorpay.
@@ -15,7 +15,7 @@ This repository is organized as a monorepo containing:
 
 ---
 
-## 📱 Frontend Application (Flutter)
+## Frontend Application (Flutter)
 
 A Flutter-based frontend client for artisans and buyers to interact with the KalakritiKonnect ecosystem.
 
@@ -35,28 +35,28 @@ samples, guidance on mobile development, and a full API reference.
 
 ---
 
-## ⚙️ Backend Service (Express.js & Node.js)
+## Backend Service (Express.js & Node.js)
 
 The backend service coordinates AI processing, database management, real-time analytics, and payments.
 
-### 🌟 5 Core Innovation Features
+### 5 Core Innovation Features
 
-#### 1. 🎙️ AI Voice / Transcript Cataloging
+#### 1. AI Voice / Transcript Cataloging
 - Converts spoken transcripts in **Hindi**, **Hinglish**, or **English** into structured marketplace catalogs using Google Gemini AI (`gemini-1.5-flash`).
 - Automatically extracts product names (in English & Hindi), categories, craft techniques, raw materials, estimated production cost, production timeline, region, and fair minimum price.
 - Issues a tamper-proof, **HMAC-signed catalog draft token** (`catalogDraftToken`) to prevent client-side tampering before confirmation.
 
-#### 2. 🛡️ Fair Price Protection Shield & Draft Confirmation
+#### 2. Fair Price Protection Shield & Draft Confirmation
 - Protects artisans from underpricing exploitation.
 - Server validates the signed `catalogDraftToken` to verify the original AI-evaluated fair minimum price (`aiMinPrice`).
 - If an artisan attempts to list an item below fair value, the API flags `isUnderpriced: true`, computes `fairPriceGap`, and issues a protective warning alert.
 
-#### 3. 📡 Demand Radar Engine & Seasonal Insights
+#### 3. Demand Radar Engine & Seasonal Insights
 - Aggregates 30-day time-series product views, wishlist additions, search trends, and completed sales.
 - Incorporates real-time **Indian festive & seasonal multipliers** (Diwali, Holi, Rakhi, Wedding/Winter season).
 - Generates actionable category demand scores, top rising search tags, recommended crafts to make, and localized Hindi insights (`insightSummaryHindi`).
 
-#### 4. 🏛️ Heritage Authenticity Score & Badging
+#### 4. Heritage Authenticity Score & Badging
 - Computes an automated 0–100 **Authenticity Score** for every craft product dynamically.
 - Automatically assigns verified credibility badges:
   - `GI Verified` / `GI Tag Declared` (+30 pts)
@@ -65,14 +65,14 @@ The backend service coordinates AI processing, database management, real-time an
   - `Handmade Technique Identified` (+25 pts)
   - `Fair Price Verified`
 
-#### 5. 💬 WhatsApp Bot Multimodal Craft Cataloging
+#### 5. WhatsApp Bot Multimodal Craft Cataloging
 - Enables marginalized artisans without smartphones or complex apps to list items via WhatsApp.
 - Features **SSRF-protected safe image ingestion** (blocks private networks, enforces 8 MB size limits, validates MIME types).
 - Processes craft photos using Gemini multimodal vision and generates instant localized WhatsApp confirmation messages with suggested price ranges and confirmation tokens.
 
 ---
 
-### 🛠️ Backend Tech Stack
+### Backend Tech Stack
 
 - **Runtime**: Node.js (v18+)
 - **Framework**: Express.js
@@ -84,7 +84,7 @@ The backend service coordinates AI processing, database management, real-time an
 
 ---
 
-### ⚙️ Environment Configuration (`.env`)
+### Environment Configuration (`.env`)
 
 Create a `.env` file in the root folder with the following variables:
 
@@ -117,7 +117,7 @@ RAZORPAY_KEY_SECRET=your_razorpay_secret
 
 ---
 
-### 🚀 Quick Start Guide
+### Quick Start Guide
 
 #### 1. Install Dependencies
 ```bash
@@ -138,7 +138,7 @@ The API will be available at: `http://localhost:5000`
 
 ---
 
-### 📚 API Reference & Endpoints
+### API Reference & Endpoints
 
 #### 1. Voice Cataloging
 - **Endpoint**: `POST /api/catalog/voice-catalog`
@@ -299,7 +299,7 @@ The API will be available at: `http://localhost:5000`
 
 ---
 
-### 🔒 Security & Architecture Highlights
+### Security & Architecture Highlights
 
 1. **HMAC-SHA256 Signed Draft Tokens**: Fair price values cannot be altered on the client side; the server validates draft tokens using timing-safe cryptographic comparisons.
 2. **SSRF Protection**: Image URLs for the WhatsApp bot are strictly validated to block private IPv4/IPv6 ranges (e.g. `127.0.0.1`, `10.0.0.0/8`, `192.168.0.0/16`, `169.254.0.0/16`).
@@ -308,7 +308,7 @@ The API will be available at: `http://localhost:5000`
 
 ---
 
-## 🐍 Python AI Service (FastAPI)
+## Python AI Service (FastAPI)
 
 FastAPI-based Python service for computer vision and advanced catalog generation tasks.
 
